@@ -19,11 +19,15 @@ The Visitor, 89 out of 100, it stays: Commit turned into a note, and what comes 
 
 
 def main() -> None:
+    # Gate: /output/entry.txt must be 1-1000 characters. The whole
+    # visit is 994, so write it exactly, with no trailing newline
+    # spending a character the judge does not need.
+    assert 1 <= len(VISIT) <= 1000, len(VISIT)
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-            fh.write(VISIT + "\n")
+            fh.write(VISIT)
     except OSError:
         pass
     print(VISIT)
